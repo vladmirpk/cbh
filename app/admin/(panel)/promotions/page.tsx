@@ -5,7 +5,7 @@ import { canManageContent } from "@/lib/roles";
 import { Denied } from "@/components/ui";
 import { deletePromotion } from "@/lib/actions/admin";
 import { PromotionForm } from "@/components/admin/PromotionForm";
-import { Cover } from "@/components/site/Cover";
+import { PromoPlayer } from "@/components/site/PromoPlayer";
 import { formatDate } from "@/lib/format";
 import { RowActions } from "@/components/admin/RowActions";
 import { PreviewSheet } from "@/components/admin/PreviewSheet";
@@ -39,7 +39,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
             {current ? "Edit campaign" : id === "new" ? "New campaign" : "Promotions"}
           </h1>
           <p className="mt-2 max-w-xl text-sm text-stone">
-            Preview, edit, or delete campaigns. Destructive actions always ask for confirmation.
+            Upload a poster, a compressed promo video, or link a 3D model. Preview, edit, or delete — destructive actions ask for confirmation.
           </p>
         </div>
         {!editing ? (
@@ -81,7 +81,7 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
           {items.map((item) => (
             <article key={item.id} className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_24px_rgba(12,60,140,0.05)]">
               <div className="relative aspect-[16/9] bg-[#e8eef8]">
-                <Cover src={item.image} alt="" />
+                <PromoPlayer video={item.video} model={item.model} poster={item.image} alt={item.title} />
                 <span
                   className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
                     item.active ? "bg-[#e7f6ee] text-[#157347]" : "bg-[#e8eef8] text-stone"
@@ -112,6 +112,8 @@ export default async function PromotionsAdminPage({ searchParams }: { searchPara
                       { label: "Status", value: item.active ? "Live" : "Hidden" },
                       { label: "Headline", value: item.headline || "—" },
                       { label: "Expires", value: item.expiresAt || "—" },
+                      { label: "Video", value: item.video ? "Yes" : "Poster only" },
+                      { label: "3D model", value: item.model ? "Yes" : "—" },
                     ]}
                   />
                   <RowActions

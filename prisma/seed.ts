@@ -2,7 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "crypto";
 import { calculateDelivery } from "../lib/delivery";
-import { CBH_CATEGORY, CBH_PRODUCT, CBH_PROMOTION, asset } from "../lib/cbh-images";
+import { CBH_CATEGORY, CBH_MAXI_BRICK_MODEL, CBH_PRODUCT, CBH_PROMOTION, asset } from "../lib/cbh-images";
 
 const prisma = new PrismaClient();
 const pics = {
@@ -176,6 +176,7 @@ async function main() {
   await prisma.promotion.createMany({
     data: [
       { title: "Maxi brick promotion", slug: "maxi-brick", headline: "Maxi bricks, while the promotion holds.", description: "A larger brick at a promotional unit price. Quote the quantity and the suburb together.", image: CBH_PROMOTION["maxi-brick"], priceLabel: "US$0.15 / brick", discount: "Yard promotion", cta: "quote", ctaHref: "/quote?product=cbh-maxi-brick", targetArea: "Harare", audience: "Home builders", active: true },
+      { title: "Maxi brick 3D", slug: "maxi-brick-3d", headline: "Turn the maxi brick in 3D.", description: "A 290 × 140 × 90 mm CBH maxi brick you can turn on screen, then quote the load for your wall.", image: CBH_PROMOTION["maxi-brick-3d"], model: CBH_MAXI_BRICK_MODEL, priceLabel: "US$0.15 / brick", discount: "3D view", cta: "quote", ctaHref: "/quote?product=cbh-maxi-brick", targetArea: "Harare", audience: "Home builders", active: true },
       { title: "Solar early interest", slug: "solar-early-interest", headline: "CBH Solar & Energy. Launching soon.", description: "Reliable energy conversations for homes, farms and businesses — before the stock lands.", image: CBH_PROMOTION["solar-early-interest"], discount: "Register interest", cta: "interest", ctaHref: "/launch/cbh-solar-home", targetArea: "Harare and towns", audience: "Homeowners and farms", active: true },
       { title: "Floodlight offer", slug: "floodlight-offer", headline: "100 W LED floods for the gate.", description: "Security lighting at the promotional price. Ask on WhatsApp if you need a count for a site.", image: CBH_PROMOTION["floodlight-offer"], priceLabel: "US$35", discount: "Promotional", cta: "whatsapp", ctaHref: "/products/led-floodlight-100w", targetArea: "Harare", audience: "Home and commercial", active: true },
     ],

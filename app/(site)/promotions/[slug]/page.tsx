@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { Cover } from "@/components/site/Cover";
+import { PromoPlayer } from "@/components/site/PromoPlayer";
 import { getCommerce } from "@/lib/queries";
 import { waLink } from "@/lib/format";
 
@@ -40,7 +40,9 @@ export default async function PromotionPage({ params }: { params: Promise<{ slug
           </div>
           {promotion.expiresAt ? <p className="mt-4 text-sm text-white/70">Offer runs until {promotion.expiresAt}</p> : null}
         </div>
-        <div className="aspect-[4/3] overflow-hidden rounded-[1.6rem]"><Cover src={promotion.image} alt={promotion.title} /></div>
+        <div className="aspect-[4/3] overflow-hidden rounded-[1.6rem]">
+          <PromoPlayer video={promotion.video} model={promotion.model} poster={promotion.image} alt={promotion.title} controls={Boolean(promotion.video || promotion.model)} />
+        </div>
       </div>
     </div>
   );

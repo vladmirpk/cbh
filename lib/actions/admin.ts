@@ -478,6 +478,8 @@ export async function savePromotion(_prev: FormState, formData: FormData): Promi
     headline,
     description,
     image: str(formData, "image") || null,
+    video: str(formData, "video") || null,
+    model: str(formData, "model") || null,
     priceLabel: str(formData, "priceLabel") || null,
     discount: str(formData, "discount") || null,
     cta: str(formData, "cta") || "quote",

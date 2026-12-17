@@ -4,6 +4,7 @@ import { Hero } from "@/components/site/Hero";
 import { Departments } from "@/components/site/Departments";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Cover } from "@/components/site/Cover";
+import { PromoPlayer } from "@/components/site/PromoPlayer";
 import { parseJson } from "@/lib/types";
 
 export default async function HomePage() {
@@ -55,7 +56,7 @@ export default async function HomePage() {
                 className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_20px_rgba(12,60,140,0.04)]"
               >
                 <div className="relative aspect-[16/9] bg-[#e8eef8]">
-                  <Cover src={promo.image} alt="" />
+                  <PromoPlayer video={promo.video} model={promo.model} poster={promo.image} alt={promo.headline} />
                 </div>
                 <div className="p-3">
                   {promo.discount ? (

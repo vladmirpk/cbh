@@ -4,8 +4,9 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { SmartForm } from "@/components/SmartForm";
 import { ImageField } from "@/components/admin/ImageField";
+import { VideoField } from "@/components/admin/VideoField";
 import { savePromotion } from "@/lib/actions/admin";
-import { Cover } from "@/components/site/Cover";
+import { PromoPlayer } from "@/components/site/PromoPlayer";
 
 const CTA_OPTIONS = [
   { id: "quote", label: "Get a quote", hint: "Opens the quotation wizard" },
@@ -22,6 +23,8 @@ type PromotionInput = {
   headline: string;
   description: string;
   image: string | null;
+  video?: string | null;
+  model?: string | null;
   priceLabel: string | null;
   discount: string | null;
   cta: string;
@@ -45,6 +48,8 @@ export function PromotionForm({ promotion }: { promotion?: PromotionInput | null
   const [targetArea, setTargetArea] = useState(promotion?.targetArea ?? "");
   const [active, setActive] = useState(promotion?.active ?? true);
   const [poster, setPoster] = useState(promotion?.image ?? "");
+  const [video, setVideo] = useState(promotion?.video ?? "");
+  const [model, setModel] = useState(promotion?.model ?? "");
 
   const ctaMeta = useMemo(() => CTA_OPTIONS.find((item) => item.id === cta) ?? CTA_OPTIONS[0], [cta]);
 
@@ -90,12 +95,48 @@ export function PromotionForm({ promotion }: { promotion?: PromotionInput | null
             <p className="mt-1 text-sm text-stone">Upload a campaign poster or paste a link. Wide images look best.</p>
           </div>
           <ImageField
-            initial={promotion?.image ?? ""}
+            key={poster || "poster"}
+            initial={poster}
             variant="poster"
             name="image"
             label="Campaign poster"
             onChange={(urls) => setPoster(urls[0] || "")}
           />
+        </section>
+
+        <section className="panel grid gap-4 p-5">
+          <div>
+            <h2 className="text-lg font-extrabold text-ink">Promo video</h2>
+            <p className="mt-1 text-sm text-stone">
+              Optional campaign film. We compress it for the web and keep a still poster if you have not uploaded one.
+            </p>
+          </div>
+          <VideoField
+            initial={promotion?.video ?? ""}
+            onChange={setVideo}
+            onPoster={(url) => {
+              if (!poster) setPoster(url);
+            }}
+          />
+        </section>
+
+        <section className="panel grid gap-4 p-5">
+          <div>
+            <h2 className="text-lg font-extrabold text-ink">3D model</h2>
+            <p className="mt-1 text-sm text-stone">
+              Optional STL for shoppers to turn on the campaign page. Cards keep the poster and a 3D badge.
+            </p>
+          </div>
+          <label>
+            <span className="label">Model link</span>
+            <input
+              className="field"
+              name="model"
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+              placeholder="/cbh_images/maxi_brick_290x140x90mm.stl"
+            />
+          </label>
         </section>
 
         <section className="panel grid gap-4 p-5">
@@ -191,7 +232,7 @@ export function PromotionForm({ promotion }: { promotion?: PromotionInput | null
           <div className="p-4">
             <article className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_8px_20px_rgba(12,60,140,0.04)]">
               <div className="relative aspect-[16/9] bg-[#e8eef8]">
-                <Cover src={poster || null} alt="" />
+                <PromoPlayer video={video || null} model={model || null} poster={poster || null} controls={Boolean(video || model)} />
                 {!active ? (
                   <span className="absolute left-3 top-3 rounded-full bg-[#10233f]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
                     Hidden

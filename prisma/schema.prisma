@@ -217,6 +217,8 @@ model Promotion {
   headline    String
   description String
   image       String?
+  video       String?
+  model       String?
   priceLabel  String?
   discount    String?
   cta         String

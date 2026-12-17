@@ -49,6 +49,9 @@ export const CBH_CATEGORY: Record<string, string> = {
 
 export const CBH_PROMOTION: Record<string, string> = {
   "maxi-brick": asset("maxi_brick.jpg"),
+  "maxi-brick-3d": asset("maxi_brick.jpg"),
   "solar-early-interest": asset("banner_solar.png"),
   "floodlight-offer": asset("floodlights.jpg"),
 };
+
+export const CBH_MAXI_BRICK_MODEL = asset("maxi_brick_290x140x90mm.stl");

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Cover } from "@/components/site/Cover";
+import { PromoPlayer } from "@/components/site/PromoPlayer";
 
 export const metadata: Metadata = { title: "Promotions", description: "Current CBH offers, campaigns and calls to action." };
 
@@ -16,7 +16,7 @@ export default async function PromotionsPage() {
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {live.map((item) => (
           <Link key={item.id} href={`/promotions/${item.slug}?src=advertisement`} className="overflow-hidden rounded-[1.5rem] border border-line bg-card">
-            <div className="aspect-[16/9]"><Cover src={item.image} alt="" /></div>
+            <div className="aspect-[16/9]"><PromoPlayer video={item.video} model={item.model} poster={item.image} alt={item.headline} /></div>
             <div className="p-5">
               {item.discount ? <p className="text-xs uppercase tracking-[0.16em] text-brick">{item.discount}</p> : null}
               <h2 className="display mt-2 text-3xl">{item.headline}</h2>
